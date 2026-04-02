@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SayGames | Estudio de videojuegos y monetizacion</title>
+  <meta name="description" content="SayGames es un estudio de videojuegos con monetizacion B2C, bootcamps premium, Testing Lab as a Service, consultoria DevOps y sede fisica en Barcelona.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark: #0f172a;
+      --blue: #2563eb;
+      --cyan: #06b6d4;
+      --light: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --white: #ffffff;
+      --line: rgba(148, 163, 184, 0.22);
+      --radius: 18px;
+      --shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+      --max: 1200px;
+      --header: 84px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(37,99,235,.12), transparent 22%),
+        radial-gradient(circle at bottom left, rgba(6,182,212,.10), transparent 18%),
+        var(--light);
+      line-height: 1.6;
+    }
+
+    body.menu-open { overflow: hidden; }
+    img { display: block; width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+
+    .container { width: min(calc(100% - 48px), var(--max)); margin: 0 auto; }
+    .section { padding: 100px 0; scroll-margin-top: calc(var(--header) + 18px); }
+    .section.alt { background: linear-gradient(180deg, rgba(255,255,255,.7), rgba(241,245,249,.95)); }
+    .intro { max-width: 760px; margin-bottom: 36px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(37,99,235,.10);
+      color: var(--blue);
+      font-size: .84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 0 6px rgba(6,182,212,.14);
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      line-height: 1.1;
+      letter-spacing: -.03em;
+    }
+    h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
+    h2 { margin-top: 18px; font-size: clamp(2rem, 4vw, 3rem); }
+    h3 { font-size: clamp(1.18rem, 2vw, 1.45rem); }
+    p { margin: 0; color: var(--muted); font-size: 1.02rem; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 14px 24px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: .25s ease;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--blue), #3b82f6);
+      color: var(--white);
+      box-shadow: 0 16px 30px rgba(37,99,235,.25);
+    }
+    .btn.primary:hover { background: linear-gradient(135deg, #1747b8, var(--cyan)); }
+    .btn.secondary {
+      background: transparent;
+      color: var(--blue);
+      border-color: rgba(37,99,235,.26);
+    }
+    .btn.secondary:hover { background: var(--blue); color: var(--white); border-color: var(--blue); }
+    .btn.light {
+      background: rgba(255,255,255,.08);
+      color: var(--white);
+      border-color: rgba(255,255,255,.32);
+      backdrop-filter: blur(10px);
+    }
+    .btn.light:hover { background: rgba(6,182,212,.16); border-color: var(--cyan); }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      min-height: var(--header);
+      background: rgba(15,23,42,.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(148,163,184,.16);
+    }
+    .site-header .container {
+      min-height: var(--header);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--white);
+      font-family: "Poppins", sans-serif;
+      font-weight: 700;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(155deg, rgba(6,182,212,.22), rgba(37,99,235,.82));
+    }
+    .brand small {
+      display: block;
+      font-family: "Inter", sans-serif;
+      color: rgba(226,232,240,.72);
+      font-size: .72rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .nav-shell {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-left: auto;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    nav a {
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: rgba(255,255,255,.84);
+      font-weight: 600;
+      transition: .25s ease;
+    }
+    nav a:hover { color: var(--white); background: rgba(255,255,255,.06); }
+
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.05);
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: calc(100vh - var(--header));
+      display: flex;
+      align-items: center;
+      color: var(--white);
+      background:
+        linear-gradient(100deg, rgba(15,23,42,.92) 0%, rgba(15,23,42,.82) 42%, rgba(15,23,42,.55) 72%, rgba(15,23,42,.80) 100%),
+        url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr);
+      gap: 30px;
+      padding: 88px 0;
+      align-items: end;
+    }
+    .hero p {
+      max-width: 660px;
+      margin: 24px 0 34px;
+      color: rgba(255,255,255,.82);
+      font-size: clamp(1rem, 2vw, 1.22rem);
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .hero-stat, .glass {
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+    }
+    .hero-stat { padding: 18px; }
+    .hero-stat strong {
+      display: block;
+      font-family: "Poppins", sans-serif;
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+    .hero-stat span { color: rgba(255,255,255,.76); font-size: .92rem; }
+    .glass { padding: 26px; }
+    .glass h3, .glass strong { color: var(--white); }
+    .glass p, .glass li { color: rgba(255,255,255,.78); }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .quick-card {
+      padding: 18px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .quick-card span {
+      display: block;
+      margin-bottom: 6px;
+      color: rgba(255,255,255,.70);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, .95fr);
+      gap: 40px;
+      align-items: center;
+    }
+    .stats-grid, .access-grid, .service-grid, .benefit-grid, .gallery-grid, .location-gallery, .small-grid {
+      display: grid;
+      gap: 24px;
+    }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); margin-top: 18px; }
+    .mini-card { padding: 22px; }
+    .mini-card strong {
+      display: block;
+      color: var(--dark);
+      font-family: "Poppins", sans-serif;
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .media {
+      position: relative;
+      min-height: 480px;
+      overflow: hidden;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      background: var(--dark);
+    }
+    .media img { height: 100%; object-fit: cover; }
+    .media-note {
+      position: absolute;
+      right: 24px;
+      bottom: 24px;
+      max-width: 280px;
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(15,23,42,.84);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    .media-note p { color: rgba(255,255,255,.72); font-size: .95rem; margin-top: 8px; }
+
+    .access-grid { grid-template-columns: repeat(3, 1fr); }
+    .visual-card {
+      position: relative;
+      min-height: 350px;
+      overflow: hidden;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      align-items: end;
+      isolation: isolate;
+    }
+    .visual-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15,23,42,.08), rgba(15,23,42,.88));
+      z-index: 1;
+    }
+    .visual-card img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+    }
+    .visual-content {
+      position: relative;
+      z-index: 2;
+      padding: 28px;
+      color: var(--white);
+    }
+    .visual-content p { color: rgba(255,255,255,.80); margin: 14px 0 24px; }
+
+    .benefit-grid { grid-template-columns: repeat(4, 1fr); }
+    .service-grid { grid-template-columns: repeat(3, 1fr); }
+    .service-card, .benefit-card, .info-card { padding: 28px; }
+    .service-card p, .benefit-card p, .info-card p { margin: 14px 0 20px; }
+    .link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .gallery-grid {
+      grid-template-columns: 1.1fr .9fr .9fr;
+      grid-auto-rows: 220px;
+    }
+    .gallery-grid .gallery-item:first-child { grid-row: span 2; }
+    .gallery-item, .location-photo {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .gallery-item img, .location-photo img { height: 100%; object-fit: cover; }
+    .gallery-item span, .location-photo span {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(15,23,42,.78);
+      color: var(--white);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .cta, .feature {
+      overflow: hidden;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(15,23,42,.98), rgba(17,28,52,.96));
+      color: var(--white);
+      box-shadow: var(--shadow);
+    }
+    .cta {
+      margin-top: 42px;
+      padding: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .cta p { color: rgba(226,232,240,.76); margin-top: 10px; max-width: 620px; }
+
+    .feature {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    }
+    .feature img { height: 100%; min-height: 420px; object-fit: cover; }
+    .feature-copy {
+      padding: 40px;
+      display: grid;
+      gap: 18px;
+      align-content: center;
+    }
+    .feature-copy p { color: rgba(226,232,240,.76); }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tags span {
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      font-size: .92rem;
+      font-weight: 600;
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(320px, 1.1fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+    .map-card {
+      overflow: hidden;
+      min-height: 100%;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      background: var(--white);
+    }
+    .map-card iframe, .mini-map iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      border: 0;
+    }
+    .location-gallery, .small-grid { grid-template-columns: repeat(3, 1fr); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+      gap: 28px;
+    }
+    .panel, .aside {
+      border-radius: 24px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .panel { padding: 34px; }
+    .aside { padding: 30px; display: grid; gap: 22px; }
+    .form, .field, .info-list { display: grid; gap: 18px; }
+    .form-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .field { gap: 8px; }
+    .field label {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 15px 16px;
+      border: 1px solid rgba(148,163,184,.34);
+      border-radius: 14px;
+      background: var(--white);
+      color: var(--text);
+      transition: .2s ease;
+    }
+    .field input { min-height: 52px; }
+    .field textarea { min-height: 168px; resize: vertical; }
+    .field input:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+    }
+    .check {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+    .check input {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--blue);
+    }
+    .aside-box {
+      padding: 22px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(37,99,235,.05), rgba(255,255,255,.96));
+      border: 1px solid rgba(148,163,184,.18);
+    }
+    .status {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(6,182,212,.10);
+      color: #0f766e;
+      font-weight: 600;
+    }
+    .status.visible { display: block; }
+
+    .site-footer {
+      padding: 80px 0 34px;
+      background: linear-gradient(180deg, rgba(15,23,42,.98), rgba(15,23,42,1));
+      color: rgba(226,232,240,.8);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .7fr .9fr .8fr;
+      gap: 26px;
+    }
+    .footer-col {
+      display: grid;
+      gap: 14px;
+    }
+    .footer-col h3 { color: var(--white); font-size: 1rem; }
+    .footer-col p, .footer-col a { color: rgba(226,232,240,.76); font-size: .96rem; }
+    .footer-col a:hover { color: var(--white); }
+    .socials { display: flex; gap: 12px; }
+    .socials a {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      border: 1px solid rgba(148,163,184,.16);
+      background: rgba(255,255,255,.04);
+    }
+    .footer-bottom {
+      margin-top: 34px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(148,163,184,.16);
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      font-size: .92rem;
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid, .split, .feature, .location-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+      .access-grid, .gallery-grid, .location-gallery, .service-grid, .benefit-grid, .small-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid .gallery-item:first-child { grid-row: span 1; }
+      .map-card { min-height: 420px; }
+    }
+
+    @media (max-width: 900px) {
+      :root { --header: 78px; }
+      .container { width: min(calc(100% - 40px), var(--max)); }
+      .section { padding: 84px 0; }
+      .nav-shell {
+        position: fixed;
+        top: var(--header);
+        left: 20px;
+        right: 20px;
+        display: grid;
+        gap: 16px;
+        padding: 18px;
+        border-radius: 22px;
+        background: rgba(15,23,42,.98);
+        border: 1px solid rgba(148,163,184,.16);
+        box-shadow: var(--shadow);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: .2s ease;
+      }
+      .nav-shell.open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+      nav { display: grid; gap: 6px; }
+      nav a { padding: 14px 12px; }
+      .menu-toggle { display: inline-grid; place-items: center; }
+      .hero { min-height: auto; }
+      .hero-grid { padding: 76px 0 72px; }
+      .hero-stats, .quick-grid, .stats-grid, .access-grid, .service-grid, .benefit-grid, .gallery-grid, .location-gallery, .small-grid, .form-2 { grid-template-columns: 1fr; }
+      .cta, .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: min(calc(100% - 32px), var(--max)); }
+      .glass, .service-card, .benefit-card, .info-card, .panel, .aside, .mini-card { padding: 22px; }
+      .media { min-height: 360px; }
+      .media-note { left: 16px; right: 16px; bottom: 16px; max-width: none; }
+      .visual-card { min-height: 320px; }
+      .cta, .feature-copy { padding: 24px; }
+      .site-footer { padding-top: 64px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="#inicio">
+        <span class="brand-mark">SG</span>
+        <span>SayGames<small>Game Studio</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-shell" aria-label="Abrir menu">Menu</button>
+      <div class="nav-shell" id="nav-shell">
+        <nav aria-label="Navegacion principal">
+          <a href="#inicio">Inicio</a>
+          <a href="#servicios">Productos / Servicios</a>
+          <a href="#ubicacion">Donde estamos</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+        <a class="btn primary" href="#contacto">Solicitar informacion</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Game studio, monetization and live ops</span>
+          <h1>Videojuegos propios, monetizacion inteligente y produccion continua</h1>
+          <p>SayGames, S.L. evoluciona de un modelo B2B a un estudio B2C centrado en crear videojuegos propios, acelerar lanzamientos con CI/CD y monetizar cada titulo con datos, live ops y distribucion global.</p>
+          <div class="btn-row">
+            <a class="btn primary" href="#servicios">Ver lineas de negocio</a>
+            <a class="btn light" href="#contacto">Contactar</a>
+          </div>
+          <div class="hero-stats">
+            <article class="hero-stat">
+              <strong>B2C</strong>
+              <span>IAP, in-game ads y battle pass para aumentar el LTV</span>
+            </article>
+            <article class="hero-stat">
+              <strong>Planta 3</strong>
+              <span>K8s, Data Lake y BI para analizar churn, ARPU y LTV</span>
+            </article>
+            <article class="hero-stat">
+              <strong>Plantas 2 y 4</strong>
+              <span>Bootcamps premium y Testing Lab as a Service</span>
+            </article>
+          </div>
+        </div>
+
+        <aside>
+          <article class="glass">
+            <span class="eyebrow" style="background: rgba(255,255,255,.08); color: #fff;">Sede operativa</span>
+            <h3 style="margin-top: 18px;">Barcelona como base de producto, datos y testing</h3>
+            <p style="margin-top: 12px;">La operacion combina formacion, DevOps, analitica, QA y reuniones comerciales en una sede real preparada para sostener el nuevo modelo de negocio.</p>
+            <p style="margin-top: 14px;"><strong>Placa de Pau Vila, 1, 08039 Barcelona</strong></p>
+          </article>
+          <div class="quick-grid">
+            <article class="quick-card">
+              <span>Email</span>
+              <strong>hello@saygamesdigital.com</strong>
+            </article>
+            <article class="quick-card">
+              <span>Telefono</span>
+              <strong>+34 93 456 78 90</strong>
+            </article>
+          </div>
+        </aside>
+      </div>
+    </section>
+    
+    <section class="section alt">
+      <div class="container split">
+        <div>
+          <div class="intro">
+            <span class="eyebrow">Cambio estrategico</span>
+            <h2>SayGames evoluciona de servicios B2B a creadora autonoma de videojuegos</h2>
+            <p>El nuevo enfoque combina monetizacion directa al jugador, comercializacion del know-how interno y venta de servicios tecnicos a terceros. Todo el sistema gira alrededor de producir mas rapido, medir mejor y convertir cada juego en un activo rentable a largo plazo.</p>
+          </div>
+          <div class="stats-grid">
+            <article class="card mini-card">
+              <strong>Monetizacion B2C</strong>
+              <p>Microtransacciones, anuncios recompensados y suscripciones para optimizar conversion y retencion.</p>
+            </article>
+            <article class="card mini-card">
+              <strong>Formacion Planta 2</strong>
+              <p>Bootcamps premium sobre K8s, arquitectura de videojuegos y user acquisition movil rentable.</p>
+            </article>
+            <article class="card mini-card">
+              <strong>Servicios B2B</strong>
+              <p>Testing Lab as a Service y consultoria Zero Trust / DevOps para estudios indie y pymes tech.</p>
+            </article>
+            <article class="card mini-card">
+              <strong>Analitica de producto</strong>
+              <p>Power BI o Tableau con Adjust o Unity Analytics para seguir churn, ARPU, LTV y eventos clave.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="media">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80" alt="Equipo de producto trabajando en un estudio de videojuegos" loading="lazy">
+          <div class="media-note">
+            <h3>Produccion industrial de videojuegos</h3>
+            <p>Los pipelines conectan desarrollo, testing y despliegue a tienda para pasar de meses a semanas en cada release.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="intro">
+          <span class="eyebrow">Explora SayGames</span>
+          <h2>Tres frentes comerciales para sostener crecimiento y autonomia</h2>
+          <p>La web deja claro desde arriba que SayGames monetiza juegos propios, comercializa conocimiento especializado y presta servicios tecnicos de alto valor desde una sede real en Barcelona.</p>
+        </div>
+
+        <div class="access-grid">
+          <article class="visual-card">
+            <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1200&q=80" alt="Paneles de datos y desarrollo de videojuegos" loading="lazy">
+            <div class="visual-content">
+              <h3>Monetizacion del portfolio</h3>
+              <p>IAP, anuncios in-game y battle pass disenados para aumentar el valor de vida de cada jugador.</p>
+              <a class="btn primary" href="#servicios">Ver monetizacion</a>
+            </div>
+          </article>
+
+          <article class="visual-card">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80" alt="Infraestructura y sede corporativa del estudio" loading="lazy">
+            <div class="visual-content">
+              <h3>Infraestructura y testing</h3>
+              <p>Planta 1 con enfoque Zero Trust, Planta 3 con K8s y Data Lake, y Planta 4 como laboratorio QA.</p>
+              <a class="btn primary" href="#ubicacion">Ver instalaciones</a>
+            </div>
+          </article>
+
+          <article class="visual-card">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" alt="Sesion de mentoring y contacto comercial" loading="lazy">
+            <div class="visual-content">
+              <h3>Partnerships y formacion</h3>
+              <p>Bootcamps de fin de semana, certificacion externa y contacto directo para servicios o colaboraciones.</p>
+              <a class="btn primary" href="#contacto">Hablar con el estudio</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <div class="intro">
+          <span class="eyebrow">Ventajas competitivas</span>
+          <h2>El modelo combina juego, datos, distribucion y know-how propio</h2>
+        </div>
+
+        <div class="benefit-grid">
+          <article class="card benefit-card">
+            <h3>LTV orientado a datos</h3>
+            <p>Las decisiones de producto y monetizacion se apoyan en analitica continua, cohortes y segmentacion del jugador.</p>
+          </article>
+          <article class="card benefit-card">
+            <h3>Revenue diversificado</h3>
+            <p>Ingresos directos por jugadores, formacion premium y servicios B2B apoyados en la misma inversion tecnica.</p>
+          </article>
+          <article class="card benefit-card">
+            <h3>CI/CD mas rapido</h3>
+            <p>Docker, Kubernetes y pipelines de build y QA reducen el tiempo de lanzamiento y mejoran la cadencia de releases.</p>
+          </article>
+          <article class="card benefit-card">
+            <h3>Posicionamiento experto</h3>
+            <p>La consultoria Zero Trust y DevOps proyecta a SayGames como socio tecnologico confiable ante clientes e inversores.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="intro">
+          <span class="eyebrow">Operacion del estudio</span>
+          <h2>Producto, QA, analitica y formacion dentro de la misma cadena de valor</h2>
+          <p>La actividad diaria del estudio combina desarrollo de juegos, seguimiento de metricas, pruebas multiplataforma y transferencia de conocimiento al mercado.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1516321165247-4aa89a48be28?auto=format&fit=crop&w=1200&q=80" alt="Equipo revisando analitica de producto y datos de juego" loading="lazy">
+            <span>Live ops y game analytics</span>
+          </article>
+          <article class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80" alt="Equipo de producto en sesion de planificacion" loading="lazy">
+            <span>Equipo de producto</span>
+          </article>
+          <article class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80" alt="Desarrollo, CI/CD y despliegue tecnico" loading="lazy">
+            <span>CI/CD y release management</span>
+          </article>
+          <article class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80" alt="Sesion de QA y coordinacion tecnica" loading="lazy">
+            <span>QA multiplataforma</span>
+          </article>
+          <article class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80" alt="Workshop y formacion especializada" loading="lazy">
+            <span>Bootcamps y workshops</span>
+          </article>
+        </div>
+
+        <div class="cta">
+          <div>
+            <h3>Desde el lanzamiento hasta el live ops, todo se apoya en datos y automatizacion</h3>
+            <p>La nueva web presenta a SayGames como un estudio capaz de publicar, monetizar, medir y optimizar sus titulos sin depender de encargos externos.</p>
+          </div>
+          <a class="btn primary" href="#contacto">Hablar con el estudio</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="servicios">
+      <div class="container">
+        <div class="intro">
+          <span class="eyebrow">Productos / Servicios</span>
+          <h2>Lineas de negocio de SayGames</h2>
+          <p>La actividad comercial se reparte entre monetizacion directa del videojuego, comercializacion del know-how interno y servicios B2B de alto valor apoyados en la infraestructura del estudio.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="card service-card">
+            <h3>Microtransacciones (IAP)</h3>
+            <p>Disenio de economias internas, ofertas e items para aumentar conversion por segmento y momento de juego.</p>
+            <a class="link" href="#contacto">Mas informacion</a>
+          </article>
+          <article class="card service-card">
+            <h3>In-Game Ads</h3>
+            <p>Anuncios recompensados e intersticiales optimizados para maximizar RPM sin disparar el player churn.</p>
+            <a class="link" href="#contacto">Mas informacion</a>
+          </article>
+          <article class="card service-card">
+            <h3>Suscripciones y Battle Pass</h3>
+            <p>Contenido premium y ventajas recurrentes para jugadores fidelizados y flujos de ingreso previsibles.</p>
+            <a class="link" href="#contacto">Mas informacion</a>
+          </article>
+          <article class="card service-card">
+            <h3>Bootcamps y certificacion</h3>
+            <p>Programas intensivos de 8 a 16 horas sobre K8s, UA movil rentable y otras competencias diferenciales.</p>
+            <a class="link" href="#contacto">Mas informacion</a>
+          </article>
+          <article class="card service-card">
+            <h3>Testing Lab as a Service</h3>
+            <p>Alquiler de laboratorio, dispositivos y QA testers por horas o proyecto con informes profesionales de bugs.</p>
+            <a class="link" href="#contacto">Mas informacion</a>
+          </article>
+          <article class="card service-card">
+            <h3>Consultoria Zero Trust / DevOps</h3>
+            <p>Implantacion de seguridad avanzada, contenedores y pipelines CI/CD para estudios y pymes menos maduras.</p>
+            <a class="link" href="#contacto">Mas informacion</a>
+          </article>
+        </div>
+
+        <section class="feature" aria-labelledby="destacado">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=80" alt="Equipo de tecnologia preparando el pipeline de lanzamiento de un videojuego" loading="lazy">
+          <div class="feature-copy">
+            <span class="eyebrow" style="background: rgba(255,255,255,.08); color: #fff;">Digitalizacion de la produccion</span>
+            <h3 id="destacado">CI/CD sobre Kubernetes para lanzar titulos propios en semanas, no en meses</h3>
+            <p>SayGames automatiza compilacion, testing y despliegue con GitLab CI o Jenkins, contenedores Docker y orquestacion K8s en Planta 3, conectando el laboratorio de Planta 4 con un proceso industrial de publicacion.</p>
+            <div class="tags">
+              <span>GitLab CI</span>
+              <span>Jenkins</span>
+              <span>Docker</span>
+              <span>Kubernetes</span>
+            </div>
+            <div class="btn-row">
+              <a class="btn primary" href="#contacto">Solicitar asesoramiento</a>
+              <a class="btn light" href="#ubicacion">Ver instalaciones</a>
+            </div>
+          </div>
+        </section>
+
+        <div class="cta">
+          <div>
+            <h3>Distribucion y user acquisition para cada lanzamiento</h3>
+            <p>Google Play ($25 USD), Apple Developer ($99 USD al ano), Steam ($100 USD por juego) y un arranque de UA desde 100 EUR al dia para medir CPI frente a LTV.</p>
+          </div>
+          <a class="btn primary" href="#contacto">Planificar lanzamiento</a>
+        </div>
+      </div>
+    </section>
+    
+    <section class="section" id="ubicacion">
+      <div class="container">
+        <div class="intro">
+          <span class="eyebrow">Donde estamos</span>
+          <h2>Sede operativa, plantas tecnicas y gestion ambiental</h2>
+          <p>La localizacion de SayGames en Barcelona articula producto, negocio, formacion y testing. A nivel operativo, tambien se contempla la gestion de residuos especiales en el Punto Verde municipal correspondiente.</p>
+        </div>
+
+        <div class="location-grid">
+          <article class="card info-card">
+            <h3>SayGames Barcelona Hub</h3>
+            <p>Base principal para reuniones, negocio, producto y operacion tecnica del estudio.</p>
+            <div class="info-list" style="margin-top: 28px;">
+              <div>
+                <strong style="display:block; color:#0f172a; margin-bottom:6px;">Direccion completa</strong>
+                <p>Placa de Pau Vila, 1, Ciutat Vella, 08039 Barcelona</p>
+              </div>
+              <div>
+                <strong style="display:block; color:#0f172a; margin-bottom:6px;">Planta 1</strong>
+                <p>Arquitectura Zero Trust y endurecimiento de accesos para un entorno de trabajo mas seguro.</p>
+              </div>
+              <div>
+                <strong style="display:block; color:#0f172a; margin-bottom:6px;">Planta 2</strong>
+                <p>Formacion continua, bootcamps especializados y posible acreditacion externa del programa.</p>
+              </div>
+              <div>
+                <strong style="display:block; color:#0f172a; margin-bottom:6px;">Planta 3</strong>
+                <p>Data Center, Data Lake, BI y orquestacion K8s para automatizar la entrega de videojuegos.</p>
+              </div>
+              <div>
+                <strong style="display:block; color:#0f172a; margin-bottom:6px;">Planta 4</strong>
+                <p>Testing Lab con moviles, consolas, PCs y entornos de prueba estandarizados en el pipeline.</p>
+              </div>
+            </div>
+          </article>
+
+          <div class="map-card">
+            <iframe title="Mapa de la sede de SayGames en Barcelona" src="https://www.google.com/maps?q=Pla%C3%A7a%20de%20Pau%20Vila%201%2C%20Barcelona&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+
+        <div class="location-gallery" style="margin-top: 34px;">
+          <article class="location-photo">
+            <img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1200&q=80" alt="Acceso al edificio y zona operativa del estudio" loading="lazy">
+            <span>Operacion y sede</span>
+          </article>
+          <article class="location-photo">
+            <img src="https://images.unsplash.com/photo-1497366412874-3415097a27e7?auto=format&fit=crop&w=1200&q=80" alt="Sala de formacion y workshops del estudio" loading="lazy">
+            <span>Formacion y workshops</span>
+          </article>
+          <article class="location-photo">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" alt="Entorno interno para testing y coordinacion tecnica" loading="lazy">
+            <span>Testing y coordinacion</span>
+          </article>
+        </div>
+
+        <div class="small-grid" style="margin-top: 34px;">
+          <article class="card info-card">
+            <h3>Punto Verde Sant Marti de Provencals</h3>
+            <p>Carrer d'Andrade, 150, Sant Marti, 08020 Barcelona. Telefono: +34 933 03 70 08. Horario: lunes a sabado de 9:00 a 14:00 y de 16:30 a 19:30.</p>
+          </article>
+          <article class="card info-card">
+            <h3>Residuos aceptados</h3>
+            <p>RAEE, cableado, rosetas, metales de racks, ordenadores, servidores, switches, restos de obra menor, pilas y baterias.</p>
+          </article>
+          <article class="card info-card">
+            <h3>Ruta recomendada</h3>
+            <p>Trayecto aproximado de 3,2 km y 13 minutos en coche desde SayGames, siguiendo Carrer de Josep Pla para cumplir la gestion ambiental.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="contacto">
+      <div class="container">
+        <div class="intro">
+          <span class="eyebrow">Contacto</span>
+          <h2>Escribenos para hablar de nuevos juegos, servicios o formacion</h2>
+          <p>La seccion de contacto esta pensada para abrir conversaciones sobre monetizacion, lanzamientos, bootcamps, testing externo o consultoria tecnica.</p>
+        </div>
+
+        <div class="contact-grid">
+          <section class="panel" aria-labelledby="form-title">
+            <h3 id="form-title">Solicitar reunion o informacion</h3>
+            <p style="margin-top: 12px; margin-bottom: 24px;">Comparte tus datos y cuentanos si buscas apoyo para un lanzamiento, una linea de monetizacion, un bootcamp o un servicio B2B especializado.</p>
+
+            <form class="form" id="contact-form">
+              <div class="form-2">
+                <div class="field">
+                  <label for="name">Nombre y apellidos</label>
+                  <input id="name" type="text" placeholder="Tu nombre o el de tu estudio" required>
+                </div>
+                <div class="field">
+                  <label for="company">Empresa</label>
+                  <input id="company" type="text" placeholder="Nombre del estudio o empresa">
+                </div>
+              </div>
+
+              <div class="form-2">
+                <div class="field">
+                  <label for="email">Correo electronico</label>
+                  <input id="email" type="email" placeholder="nombre@empresa.com" required>
+                </div>
+                <div class="field">
+                  <label for="phone">Telefono</label>
+                  <input id="phone" type="tel" placeholder="+34 600 000 000">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="subject">Asunto</label>
+                <input id="subject" type="text" placeholder="Monetizacion, QA, bootcamp, DevOps, publishing..." required>
+              </div>
+
+              <div class="field">
+                <label for="message">Mensaje</label>
+                <textarea id="message" placeholder="Cuentanos si necesitas lanzar un juego, optimizar LTV, externalizar testing o pedir una formacion..." required></textarea>
+              </div>
+
+              <label class="check" for="privacy">
+                <input id="privacy" type="checkbox" required>
+                <span>Acepto el tratamiento de mis datos con la finalidad de recibir informacion y ser contactado en relacion con esta solicitud.</span>
+              </label>
+
+              <p style="font-size:.92rem;">Proteccion de datos: este bloque se mantiene como maqueta legal para reforzar la sensacion de web corporativa real.</p>
+              <button class="btn primary" type="submit">Enviar mensaje</button>
+              <div class="status" id="status-message">Solicitud enviada correctamente. El equipo de SayGames te respondera lo antes posible.</div>
+            </form>
+          </section>
+
+          <aside class="aside">
+            <div class="aside-box">
+              <h3>Canales de negocio</h3>
+              <p style="margin-top: 14px;">hello@saygamesdigital.com</p>
+              <p>+34 93 456 78 90</p>
+              <p>Placa de Pau Vila, 1, 08039 Barcelona</p>
+              <p>Business, partnerships, formacion y servicios tecnicos.</p>
+            </div>
+
+            <div class="map-card mini-map">
+              <iframe title="Mapa pequeno de contacto" src="https://www.google.com/maps?q=Pla%C3%A7a%20de%20Pau%20Vila%201%2C%20Barcelona&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <div class="aside-box">
+              <h3>Lanzamiento y plataformas</h3>
+              <p style="margin-top: 12px;">Google Play requiere un alta unica de $25 USD, Apple Developer $99 USD al ano y Steam $100 USD por juego. Para UA, un punto de partida razonable es 100 EUR al dia en campanas CPI ajustadas segun LTV y rentabilidad.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="#inicio">
+            <span class="brand-mark">SG</span>
+            <span>SayGames<small>Game Studio</small></span>
+          </a>
+          <p>Estudio de videojuegos con monetizacion B2C, formacion especializada y servicios B2B apoyados en infraestructura propia.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Menu rapido</h3>
+          <a href="#inicio">Inicio</a>
+          <a href="#servicios">Productos / Servicios</a>
+          <a href="#ubicacion">Donde estamos</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contacto</h3>
+          <a href="mailto:hello@saygamesdigital.com">hello@saygamesdigital.com</a>
+          <a href="tel:+34934567890">+34 93 456 78 90</a>
+          <p>Placa de Pau Vila, 1, 08039 Barcelona</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Legal y redes</h3>
+          <a href="#contacto">Aviso legal</a>
+          <a href="#contacto">Politica de privacidad</a>
+          <div class="socials">
+            <a href="#contacto" aria-label="LinkedIn">in</a>
+            <a href="#contacto" aria-label="X">X</a>
+            <a href="#contacto" aria-label="Instagram">ig</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 SayGames. Maqueta corporativa conceptual.</span>
+        <span>Modelo B2C/B2B, infraestructura tecnica y base lista para crecer.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector(".menu-toggle");
+    const shell = document.querySelector(".nav-shell");
+    const links = document.querySelectorAll("nav a, .nav-shell .btn");
+    const form = document.getElementById("contact-form");
+    const status = document.getElementById("status-message");
+
+    if (toggle && shell) {
+      toggle.addEventListener("click", () => {
+        const expanded = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!expanded));
+        shell.classList.toggle("open");
+        document.body.classList.toggle("menu-open");
+      });
+
+      links.forEach((link) => {
+        link.addEventListener("click", () => {
+          shell.classList.remove("open");
+          document.body.classList.remove("menu-open");
+          toggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    if (form && status) {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        status.classList.add("visible");
+        form.reset();
+      });
+    }
+  </script>
+</body>
+</html>
